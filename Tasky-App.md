@@ -1,3 +1,6 @@
+Use Scala sbt to create a Task management app (Tasky)
+- reference from [sbt tutorial](https://github.com/shekhargulati/52-technologies-in-2016/blob/master/02-sbt/README.md) with modification
+
 ## Setup local folder
 ```
 $ mkdir tasky
