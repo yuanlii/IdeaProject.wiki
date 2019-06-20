@@ -1,4 +1,4 @@
-## setup local folder
+## Setup local folder
 ```
 $ mkdir tasky
 $ cd tasky
@@ -103,9 +103,45 @@ class TaskManagerSpec extends FlatSpec with Matchers {
 
 }
 ```
-inside sbt shell, 
+inside sbt shell, execute the test:
 ```
 > test
+```
+can also write more tests
+
+## Using plugins
+*important: first create a new file project/plugins.sbt and add the following content in it:
+```
+addSbtPlugin("org.scalastyle" %% "scalastyle-sbt-plugin" % "1.0.0")
+```
+can check the latest version of scalastyle from official website; if not the latest, might cause error!
+
+after adding plugins, need to "reload" inside sbt shell, and "compile" again.
+
+check the current scalastyle:
+* what is scalastyle used for? Explanation sees [here](http://www.scalastyle.org/)
+  * basically it's a tool to examine your Scala code and indicates potential problems with it
+
+in order to check the scalastyle, first we need to generate the configuration file first using the following command:
+```
+→ sbt scalastyleGenerateConfig
+```
+then we can check the quality of our code, using the following command:
+```
+→ sbt scalastyle
+```
+
+## View dependency graph
+To use the plugin, first add the plugin to project/plugins.sbt:
+```
+addSbtPlugin("net.virtual-void" % "sbt-dependency-graph" % "0.9.2")
+```
+can check the latest version [here](https://github.com/jrudolph/sbt-dependency-graph); same as before, if not using the most updated version, error might arise.
+
+after adding the plugin, next step is to "reload"in sbt shell. Then enter the following in sbt shell:
+```
+> dependencyTree
+```
 
 
 
